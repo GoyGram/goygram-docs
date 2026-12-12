@@ -59,5 +59,3 @@ async def main():
 ```
 
 Use `aget`, `aget_data`, `aupdate_data`, and `aclear` for async storage. For a persistent interactive window, the optional `goygram.ui` module (included in the same package) provides `Flow`, `Screen`, and simple widgets. Pass storage explicitly and call `Flow.bind()` to register its handlers.
-
-For a runnable state filter, storage lifecycle and an interactive screen flow, see [Storage and interactive flows](/docs/Storage-and-Interactive-Flows).
