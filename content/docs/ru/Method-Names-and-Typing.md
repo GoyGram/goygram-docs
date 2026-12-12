@@ -43,7 +43,7 @@ Bot API возвращает содержимое поля `result`: слова�
 python -m goygram.stubgen --out ./typing-snapshot --fetch-docs
 ```
 
-Эти флаги доступны в текущем исходном коде, но не в опубликованном релизе 0.8.42.
+В GoyGram 1.0.0 стабы уже входят в пакет. Запускайте генератор, только если хотите обновить их или сохранить свою копию.
 
 При запуске с доступом в интернет генератор по умолчанию использует `official-method-docs.json` из [fedorabakumets/mtproto-swagger](https://github.com/fedorabakumets/mtproto-swagger), сторонний снимок, собранный из официальной документации Telegram. С флагом `--fetch-docs` он дополнительно запрашивает недостающие описания [методов](https://core.telegram.org/methods) и [конструкторов](https://core.telegram.org/constructors) напрямую у Telegram в пределах лимита на запуск. Полное покрытие не гарантируется: если описания нет, стабы всё равно генерируются. По умолчанию файл кеша — `~/.goygram/cache/mtproto-method-docs-v1.json`; `--docs-cache` задаёт другой каталог.
 

@@ -4,21 +4,21 @@ title: "Установка"
 
 # Установка
 
-GoyGram 0.8.41 требует **CPython 3.13 или новее**. Создайте виртуальное окружение и используйте его Python и для установки, и для запуска приложения.
+GoyGram 1.0.0 требует **CPython 3.13 или новее**. Создайте виртуальное окружение и используйте его Python и для установки, и для запуска приложения.
 
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
-python -m pip install goygram==0.8.41
+python -m pip install goygram==1.0.0
 python -c "from importlib.metadata import version; print(version('goygram'))"
 ```
 
-В Windows активируйте окружение командой `.\.venv\Scripts\Activate.ps1` в PowerShell или запускайте `.\.venv\Scripts\python.exe` напрямую. Готовые сборки вашей платформы смотрите в [списке файлов на PyPI](https://pypi.org/project/goygram/0.8.41/#files). Тег стабильного ABI для этого релиза: `cp313-abi3`.
+В Windows активируйте окружение командой `.\.venv\Scripts\Activate.ps1` в PowerShell или запускайте `.\.venv\Scripts\python.exe` напрямую. Готовые сборки вашей платформы смотрите в [списке файлов на PyPI](https://pypi.org/project/goygram/1.0.0/#files). Тег стабильного ABI для этого релиза: `cp313-abi3`.
 
 ## Что поставить
 
 - **Bot API:** достаточно обычной установки. Получите токен у [BotFather](https://t.me/BotFather).
-- **MTProto:** получите API ID и хеш приложения на [my.telegram.org](https://my.telegram.org). Для расширенных подсказок при входе и отрисовки QR поставьте `python -m pip install "goygram[login]==0.8.41"`.
+- **MTProto:** получите API ID и хеш приложения на [my.telegram.org](https://my.telegram.org). Для расширенных подсказок при входе и отрисовки QR поставьте `python -m pip install "goygram[login]==1.0.0"`.
 
 ## Termux
 
@@ -27,7 +27,7 @@ python -c "from importlib.metadata import version; print(version('goygram'))"
 ```bash
 pkg update
 pkg install python-pip
-python -m pip install goygram==0.8.41
+python -m pip install goygram==1.0.0
 ```
 
 Для Android опубликованы сборки API 24 под ARM64 и x86-64. Наличие готовых сборок зависимостей зависит от окружения.
@@ -37,7 +37,7 @@ python -m pip install goygram==0.8.41
 Если готовый wheel не подходит вашей платформе, понадобятся Rust и компилятор C:
 
 ```bash
-git clone --branch v0.8.41 --depth 1 https://github.com/GoyGram/GoyGram.git
+git clone --branch v1.0.0 --depth 1 https://github.com/GoyGram/GoyGram.git
 cd GoyGram
 python -m pip install .
 ```

@@ -13,6 +13,8 @@ It can run a bot or connect to Telegram as a user account. Pick the one you need
 - **Bot API** — use this for a normal Telegram bot created with BotFather.
 - **MTProto** — use this when your program must work as your Telegram account.
 
+**Current stable release: 1.0.0.** [Install it](/docs/Installation) or read the [upgrade guide](/docs/Migration-and-Compatibility) if you are coming from the beta.
+
 ## Start here
 
 - [Installation](/docs/Installation)
