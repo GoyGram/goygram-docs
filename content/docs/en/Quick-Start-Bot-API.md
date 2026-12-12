@@ -37,4 +37,4 @@ app = GoyGram(
 
 In this mode `run()` starts an HTTP listener, registers the webhook with Telegram, and sends updates to the same handlers as polling. It does not start `getUpdates`. Put TLS in your reverse proxy and forward requests to `webhook_host:webhook_port`. Telegram must send the secret in `X-Telegram-Bot-Api-Secret-Token`; requests with a wrong secret are rejected. On shutdown GoyGram removes the webhook it registered.
 
-Handlers receive a normalized message object. See [Handlers and updates](/docs/Handlers-and-Updates) and [Bot API calls](/docs/Bot-API-Calls).
+Handlers receive a normalized message object. See [Handlers-and-Updates](/docs/Handlers-and-Updates) and [Bot-API-Calls](/docs/Bot-API-Calls).

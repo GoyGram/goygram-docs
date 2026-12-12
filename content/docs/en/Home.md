@@ -31,10 +31,10 @@ It can run a bot or connect to Telegram as a user account. Pick the one you need
 - [Client reference](/docs/GoyGram-Client-Reference)
 - [Sugar API: formatting, media sends, new filters](/docs/Sugar-API)
 - [Rich messages: in-message buttons, blocks, html entities](/docs/Rich-API)
-- [Event objects](/docs/Event-Objects)
-- [Bot API calls](/docs/Bot-API-Calls)
-- [MTProto calls](/docs/MTProto-Calls)
-- [Sessions and authentication](/docs/Sessions-and-Authentication)
+- [Event-Objects](/docs/Event-Objects)
+- [Bot-API-Calls](/docs/Bot-API-Calls)
+- [MTProto-Calls](/docs/MTProto-Calls)
+- [Sessions-and-Authentication](/docs/Sessions-and-Authentication)
 - [FAQ](/docs/FAQ)
 
 The [GitHub repository](https://github.com/GoyGram/GoyGram) contains the source code and issue tracker. Keep bot tokens, API credentials, session files, and vault files private.
