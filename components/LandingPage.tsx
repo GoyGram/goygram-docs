@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, GitFork } from 'lucide-react'
 import { CopyInstall } from '@/components/CopyInstall';
 
 const repo = 'https://github.com/GoyGram/GoyGram';
+const telegramChannel = 'https://t.me/goygram_lib';
 type Locale = 'en' | 'ru';
 
 function example(greeting: string) {
@@ -32,6 +33,7 @@ const copy = {
     intro: 'One async Python framework for bots and user accounts, with a native Rust core.',
     readDocs: 'Read the docs',
     chooseTransport: 'Choose a transport',
+    telegramChannel: 'Telegram channel',
     greeting: 'Hello from GoyGram',
     exampleLabel: 'Minimal Telegram bot Python example',
     install: {
@@ -66,6 +68,7 @@ const copy = {
     intro: 'Асинхронный фреймворк на Python для ботов и пользовательских аккаунтов. Ядро написано на Rust.',
     readDocs: 'Читать документацию',
     chooseTransport: 'Выбрать транспорт',
+    telegramChannel: 'Канал в Telegram',
     greeting: 'Привет от GoyGram',
     exampleLabel: 'Простейший бот Telegram на Python',
     install: {
@@ -124,6 +127,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
             <div className="gg-actions">
               <a className="gg-primary" href={docs("Home")}>{c.readDocs} <ArrowRight size={18} aria-hidden="true" /></a>
               <a className="gg-secondary" href="#transports">{c.chooseTransport} <ArrowDownRight size={17} aria-hidden="true" /></a>
+              <a className="gg-secondary" href={telegramChannel}>{c.telegramChannel} <ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
             <CopyInstall command="pip install goygram" labels={c.install} />
           </div>
