@@ -34,7 +34,7 @@ export function LocalizedRootProvider({ locale, children }: { locale: Locale; ch
         },
       }}
     >
-      {children}
+      <div lang={locale} className="contents">{children}</div>
     </RootProvider>
   );
 }

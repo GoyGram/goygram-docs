@@ -1,19 +1,22 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 
-export const baseOptions = {
-  nav: {
-    title: 'GoyGram',
-  },
-  githubUrl: 'https://github.com/GoyGram/GoyGram',
-  links: [
-    {
-      type: 'main' as const,
-      text: 'GitHub',
-      url: 'https://github.com/GoyGram/GoyGram',
-      active: 'nested-url' as const,
+export function baseOptions(locale: 'en' | 'ru') {
+  return {
+    nav: {
+      title: 'GoyGram',
+      url: '/',
     },
-  ],
-  sidebar: {
-    collapsible: false,
-  },
-};
+    githubUrl: 'https://github.com/GoyGram/GoyGram',
+    links: [
+      {
+        type: 'main' as const,
+        text: locale === 'ru' ? 'Бенчмарки' : 'Benchmarks',
+        url: locale === 'ru' ? '/ru/docs/Benchmarks' : '/docs/Benchmarks',
+        active: 'nested-url' as const,
+      },
+    ],
+    sidebar: {
+      collapsible: false,
+    },
+  } satisfies BaseLayoutProps & { sidebar: { collapsible: boolean } };
+}

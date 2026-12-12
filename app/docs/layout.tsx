@@ -9,7 +9,7 @@ export default function EnDocsLayout({ children }: { children: ReactNode }) {
 
   return (
     <LocalizedRootProvider locale="en">
-      <DocsLayout tree={pageTree} {...baseOptions}>
+      <DocsLayout tree={pageTree} {...baseOptions('en')}>
         {children}
       </DocsLayout>
     </LocalizedRootProvider>

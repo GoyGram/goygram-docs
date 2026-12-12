@@ -9,7 +9,7 @@ export default function RuDocsLayout({ children }: { children: ReactNode }) {
 
   return (
     <LocalizedRootProvider locale="ru">
-      <DocsLayout tree={pageTree} {...baseOptions}>
+      <DocsLayout tree={pageTree} {...baseOptions('ru')}>
         {children}
       </DocsLayout>
     </LocalizedRootProvider>
