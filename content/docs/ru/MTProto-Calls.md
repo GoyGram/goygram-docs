@@ -28,7 +28,7 @@ reply = await app.mt_messages_get_history(
 )
 ```
 
-Для генерируемых Python-методов используйте snake_case. Если имя вычисляется или метода ещё нет в стабах, используйте `mt_req("namespace.method", **fields)`. См. [имена методов и типизацию](/ru/docs/Method-Names-and-Typing). Прямые методы `mt_...` всегда используют MTProto и не принимают `via=`.
+У `mt_messages_get_history` и `mt_messages_getHistory` одинаковые подсказки типов. В стабах MTProto-методы сгруппированы по пространствам имён TL. Если имя вычисляется или метода ещё нет в стабах, используйте `mt_req("namespace.method", **fields)` с общей сигнатурой. См. [имена методов и типизацию](/ru/docs/Method-Names-and-Typing). Прямые методы `mt_...` всегда используют MTProto и не принимают `via=`.
 
 ## Конструкторы и результаты
 

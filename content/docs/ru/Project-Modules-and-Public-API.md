@@ -12,14 +12,14 @@ title: Модули и публичный API
 | `goygram.filters` | Фильтры обновлений, команды и выражения с `F`. | [Фильтры](/ru/docs/Filters) |
 | `goygram.types.obj` | События с нормализованными полями и методами вроде `reply`. | [Объекты событий](/ru/docs/Event-Objects) |
 | `goygram.types.kbd` | Inline- и reply-клавиатуры. Обычно достаточно `app.ikb()` или `app.rkb()`. | [Клавиатуры](/ru/docs/Keyboards-Formatting-and-State) |
-| `goygram.sugar` | Форматирование, классические HTML/Markdown entities и текстовые функции. | [Sugar API](/ru/docs/Sugar-API) |
+| `goygram.sugar` | Форматирование для Telegram, сущности HTML/Markdown и разбиение текста. | [Sugar API](/ru/docs/Sugar-API) |
 | `goygram.rich` | Сборка Rich-сообщений Telegram, отдельно от обычных entities и reply-клавиатур. | [Rich API](/ru/docs/Rich-API) |
 | `goygram.core.fsm` | Состояние на пару «чат, пользователь» и протокол `AsyncStorage`. | [Хранилище и экраны](/ru/docs/Storage-and-Interactive-Flows) |
 | `goygram.storage` | Постоянное SQLite-хранилище приложения. Открывает и закрывает его ваш код. | [Хранилище и экраны](/ru/docs/Storage-and-Interactive-Flows) |
 | `goygram.ui` | Экраны, кнопки и интерактивные окна поверх хранилища. Входит в тот же пакет. | [Хранилище и экраны](/ru/docs/Storage-and-Interactive-Flows) |
 | `goygram.session` | Сессия MTProto, работа с vault, зашифрованный импорт и экспорт. | [Сессии](/ru/docs/Sessions-and-Authentication) |
 | `goygram.errors` | Ошибки Bot API, RPC, соединения и остановка цепочки обработчиков. | [Ошибки](/ru/docs/Errors-Logging-and-Troubleshooting) |
-| `goygram.telegram` и `client.pyi` | Типы известных методов и конструкторов. Ответы остаются обычными значениями Python. | [Имена методов и типизация](/ru/docs/Method-Names-and-Typing) |
+| `goygram.telegram` и `client.pyi` | Типы известных методов и конструкторов, имена в snake_case и поддерживаемые camelCase-псевдонимы. Ответы остаются обычными значениями Python. | [Имена методов и типизация](/ru/docs/Method-Names-and-Typing) |
 
 ## Что находится под клиентом
 

@@ -42,10 +42,7 @@ other_plain, other_entities = md_to_entities("[API](https://example.org/a(b))")
 | --- | --- |
 | `split_html_text(markup, limit)` | Делит видимый HTML-текст по UTF-16, сохраняя баланс тегов. |
 | `chunk_text(text, size)` | Делит обычный текст по количеству символов Python и сохраняет пробелы. |
-| `human_size(n)`, `human_duration(seconds)` | Короткое представление размера и длительности. |
-| `progress_bar(done, total, width)` | Полоса фиксированной ширины с ограниченным заполнением. |
-| `json_dumps(obj)`, `b64e(data)`, `b64d(value)` | Unicode JSON и стандартный Base64 с дополнением или без него. Base64 не шифрует данные. |
-| `code_block(text, lang)`, `plural_ru(n, one, few, many)` | Блок кода и выбор формы русского существительного. |
+| `b64e(data)`, `b64d(value)` | Стандартный Base64 с дополнением или без него. Base64 не шифрует данные. |
 | `rand_id()` | Случайный идентификатор. |
 
 Для файлов смотрите [медиа](/ru/docs/Files-and-Media). [Rich-сообщения](/ru/docs/Rich-API) — отдельный формат Telegram.

@@ -12,14 +12,14 @@ Start with `from goygram import GoyGram, Session, StopPropagation` when you need
 | `goygram.filters` | Composable update predicates, commands and attribute-path expressions with `F`. | [Filters](/docs/Filters) |
 | `goygram.types.obj` | Event object over the incoming payload; normalized fields and conveniences such as `reply`. | [Event objects](/docs/Event-Objects) |
 | `goygram.types.kbd` | Builds reply or inline keyboards and adapts supported markup to the transport. Prefer `app.ikb()` or `app.rkb()` to reach it. | [Keyboards](/docs/Keyboards-Formatting-and-State) |
-| `goygram.sugar` | Formatting, HTML/Markdown entities and small utility functions. | [Sugar API](/docs/Sugar-API) |
+| `goygram.sugar` | Telegram formatting, HTML/Markdown entities, and text splitting. | [Sugar API](/docs/Sugar-API) |
 | `goygram.rich` | Rich Telegram message builder; separate from ordinary HTML entities and reply markup. | [Rich API](/docs/Rich-API) |
 | `goygram.core.fsm` | Conversation state by chat and user; defines the `AsyncStorage` contract. Use `app.fsm` for your client's state. | [Storage and flows](/docs/Storage-and-Interactive-Flows) |
 | `goygram.storage` | SQLite implementation of persistent async state. The application owns its storage lifecycle. | [Storage and flows](/docs/Storage-and-Interactive-Flows) |
 | `goygram.ui` | Optional screens, widgets and interactive windows over a state backend; part of the same package. | [Storage and flows](/docs/Storage-and-Interactive-Flows) |
 | `goygram.session` | `Session` data, vault I/O and encrypted import/export. | [Sessions and authentication](/docs/Sessions-and-Authentication) |
 | `goygram.errors` | Distinguishes Bot API errors, MTProto RPC errors, connection failures and flow control. | [Errors and logging](/docs/Errors-Logging-and-Troubleshooting) |
-| `goygram.telegram` and `client.pyi` | Schema-derived types for known endpoints and constructors. Runtime replies are still ordinary Python values. | [Method names and typing](/docs/Method-Names-and-Typing) |
+| `goygram.telegram` and `client.pyi` | Schema-derived types for known endpoints and constructors, with snake-case names and supported camelCase aliases. Runtime replies are still ordinary Python values. | [Method names and typing](/docs/Method-Names-and-Typing) |
 
 ## Below the client
 
