@@ -1,6 +1,10 @@
 import type * as PageTree from 'fumadocs-core/page-tree';
 
 const RU_NAMES: Record<string, string> = {
+  'Project modules and public API': 'Модули и публичный API',
+  'Storage and interactive flows': 'Хранилище и интерактивные экраны',
+  'Middleware and dispatch': 'Middleware и диспетчеризация',
+  'Method names and typing': 'Имена методов и типизация',
   'GoyGram Docs': 'Документация GoyGram',
   'Getting started': 'Начало работы',
   'Core concepts': 'Основы',
@@ -30,7 +34,7 @@ const RU_NAMES: Record<string, string> = {
   'Configuration and transports': 'Настройка и транспорты',
   'Architecture and runtime behavior': 'Архитектура и поведение во время работы',
   'Errors, logging and troubleshooting': 'Ошибки и диагностика',
-  'Migration and compatibility': 'Миграция и совместимость',
+  'Upgrading GoyGram': 'Обновление GoyGram',
   'Benchmarks': 'Бенчмарки',
   'FAQ': 'Вопросы и ответы',
 };
@@ -65,11 +69,14 @@ const sidebarTree: PageTree.Root = {
       type: 'folder', name: 'Core concepts', defaultOpen: true,
       children: [
         page('Writing GoyGram code', 'Writing-Code'),
+        page('Method names and typing', 'Method-Names-and-Typing'),
         page('Handlers and updates', 'Handlers-and-Updates'),
+        page('Middleware and dispatch', 'Middleware-and-Dispatch'),
         page('Update reference', 'Update-Reference'),
         page('Filters', 'Filters'),
         page('Event objects', 'Event-Objects'),
         page('Keyboards, formatting and state', 'Keyboards-Formatting-and-State'),
+        page('Storage and interactive flows', 'Storage-and-Interactive-Flows'),
         page('Rich messages', 'Rich-API'),
         page('Files and media', 'Files-and-Media'),
         page('Sugar API helpers', 'Sugar-API'),
@@ -94,8 +101,9 @@ const sidebarTree: PageTree.Root = {
       children: [
         page('Configuration and transports', 'Configuration-and-Transports'),
         page('Architecture and runtime behavior', 'Architecture-and-Runtime-Behavior'),
+        page('Project modules and public API', 'Project-Modules-and-Public-API'),
         page('Errors, logging and troubleshooting', 'Errors-Logging-and-Troubleshooting'),
-        page('Migration and compatibility', 'Migration-and-Compatibility'),
+        page('Upgrading GoyGram', 'Migration-and-Compatibility'),
         page('FAQ', 'FAQ'),
       ],
     },

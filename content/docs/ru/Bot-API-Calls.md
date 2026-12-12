@@ -1,20 +1,24 @@
 ---
-title: "Вызовы Bot API"
+title: Вызовы Bot API
 ---
 
 # Вызовы Bot API
 
-Чтобы включить Bot API, создайте клиент с `GoyGram(bot_token=...)`. Передавайте параметры с именами из документации Telegram. При успешном вызове GoyGram возвращает содержимое `result`, без HTTP-обёртки.
+Чтобы включить Bot API, передайте `GoyGram(bot_token=...)`. Используйте названия параметров из документации Telegram. При успешном вызове получите значение `result`, без внешней HTTP-обёртки:
 
 ```python
 sent = await app.send_message(chat_id=chat_id, text="Привет!")
 await app.delete_message(chat_id=chat_id, message_id=sent["message_id"])
 ```
 
-Можно использовать официальное имя, например `app.sendMessage(...)`. Это особенно полезно, если имя в стиле Python уже занято помощником. `app.getChat(chat_id=chat_id)` вызывает Bot API напрямую. `app.get_chat(chat_id, via="api")` выбирает транспорт и может вернуть данные из кэша.
+`send_message` всегда обращается к Bot API. `send_msg(chat_id, text, via="api")` — обёртка с выбором транспорта. Префикс вроде `"bot:123"` работает у обёртки, а не в параметрах Telegram.
 
-`send_message(...)` всегда обращается к Bot API. А `send_msg(chat_id, text, via="api")` — это помощник, который умеет выбрать транспорт. Префиксы вроде `"bot:123"` предназначены для помощников, а не для прямых параметров Telegram.
+Если snake_case имя уже занято обёрткой, укажите endpoint явно: `await app.bot_req("getChat", chat_id=chat_id)`. Это же подходит для вычисляемых имён. Для типизированных вызовов используйте snake_case. См. [имена и типизацию](/ru/docs/Method-Names-and-Typing).
 
-В разработке можно включить `dev_validate=True`, чтобы известные параметры Bot API проверялись до запроса. По умолчанию эта проверка выключена.
+## Проверки и ошибки
 
-Смотрите [документацию Telegram](https://core.telegram.org/bots/api) и [выбор транспорта](/ru/docs/Configuration-and-Transports).
+`dev_validate=True` включает локальную проверку параметров известных методов до HTTP. По умолчанию она выключена; новые неизвестные методы остаются доступными. Telegram всё равно проверяет права и параметры самостоятельно.
+
+В `goygram.errors` есть `BotAPIError` и более конкретные ошибки: `BotAPIBadRequestError`, `BotAPIUnauthorizedError`, `BotAPIForbiddenError`, `BotAPINotFoundError`. Для ограничения частоты используется `FloodWaitError` с полем `seconds`. Не логируйте токен и полный запрос.
+
+Смотрите [справочник Telegram](https://core.telegram.org/bots/api) и [конфигурацию транспортов](/ru/docs/Configuration-and-Transports).

@@ -15,6 +15,10 @@ from deep_translator import GoogleTranslator
 SRC_DIR = Path("content/docs/en")
 OUT_DIR = Path("content/docs/ru")
 MANUAL_RU_FILES = {
+    "Method-Names-and-Typing.md",
+    "Middleware-and-Dispatch.md",
+    "Storage-and-Interactive-Flows.md",
+    "Project-Modules-and-Public-API.md",
     "Home.md",
     "Installation.md",
     "Quick-Start-Bot-API.md",

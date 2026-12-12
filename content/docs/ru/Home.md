@@ -22,12 +22,16 @@ GoyGram — асинхронный фреймворк на Python для Telegra
 ## Следующий шаг
 
 - [Написать обработчики](/ru/docs/Writing-Code)
+- [Имена методов и типизация](/ru/docs/Method-Names-and-Typing)
+- [Middleware и диспетчеризация](/ru/docs/Middleware-and-Dispatch)
 - [Выбрать нужные сообщения](/ru/docs/Filters)
 - [Добавить кнопки и состояние](/ru/docs/Keyboards-Formatting-and-State)
 - [Отправлять файлы и фотографии](/ru/docs/Files-and-Media)
+- [Хранилище и интерактивные экраны](/ru/docs/Storage-and-Interactive-Flows)
 
 ## Если понадобились подробности
 
+- [Модули и публичный API](/ru/docs/Project-Modules-and-Public-API)
 - [Справочник клиента](/ru/docs/GoyGram-Client-Reference)
 - [Объекты событий](/ru/docs/Event-Objects)
 - [Вызовы Bot API](/ru/docs/Bot-API-Calls)

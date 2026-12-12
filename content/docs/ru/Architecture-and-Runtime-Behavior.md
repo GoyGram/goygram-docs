@@ -30,3 +30,5 @@ MTProto без явного хоста запрашивает динамичес
 ## Самовосстановление обновлений
 
 Курсоры обновлений (`pts`, `qts`, `date`, `seq` и per-channel версии) персистятся между запусками. После разрыва соединения или `updatesTooLong` запускается `getDifference` циклом по слайсам, для каналов — `getChannelDifference`; просроченные `file_reference` обновляются и запрос повторяется. Всё это происходит автоматически, без настройки.
+
+См. [модули и публичный API](/ru/docs/Project-Modules-and-Public-API) и [middleware и диспетчеризацию](/ru/docs/Middleware-and-Dispatch).
