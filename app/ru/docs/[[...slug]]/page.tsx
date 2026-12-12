@@ -47,7 +47,7 @@ export async function generateMetadata(props: {
 }) {
   const params = await props.params;
   const { slug } = params;
-  if (!slug?.length) return { title: 'Docs' };
+  if (!slug?.length) return { title: 'Документация' };
 
   const page = getPage(slug, 'ru');
   if (!page) notFound();

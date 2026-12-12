@@ -127,4 +127,4 @@ async def changed(msg):
 
 ## Объект сообщения
 
-`MsgObj` даёт общие поля: `id`, `chat_id`, `from_id`, `text`, `is_me`. Он поддерживает `msg.field`, `msg.get("field", default)`, `msg["field"]` и `msg.raw` для специфичных полей Telegram. Полный контракт ленивых полей описан в разделе [Объекты событий](/docs/Event-Objects).
+`MsgObj` даёт общие поля: `id`, `chat_id`, `from_id`, `text`, `is_me`. Он поддерживает `msg.field`, `msg.get("field", default)`, `msg["field"]` и `msg.raw` для специфичных полей Telegram. Полный контракт ленивых полей описан в разделе [Объекты событий](/ru/docs/Event-Objects).

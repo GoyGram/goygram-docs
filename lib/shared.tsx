@@ -4,7 +4,7 @@ export function baseOptions(locale: 'en' | 'ru') {
   return {
     nav: {
       title: 'GoyGram',
-      url: '/',
+      url: locale === 'ru' ? '/ru' : '/',
     },
     githubUrl: 'https://github.com/GoyGram/GoyGram',
     links: [

@@ -1,29 +1,30 @@
 ---
-title: "Errors Logging and Troubleshooting"
+title: "Ошибки, логи и диагностика"
 ---
 
-# Errors, Logging, and Troubleshooting
+# Ошибки, логи и диагностика
 
-GoyGram exposes exceptions from `goygram.errors`, including `GoyGramError`, `TransportError`, `ConnectionClosedError`, `ProxyError`, `RPCError`, `FloodWaitError`, `AuthError`, `CodecError`, and `RustExtError`, plus Telegram-specific RPC subclasses.
+Готовые классы ошибок находятся в модуле `goygram.errors`. `GoyGramError` — базовый класс. Для диагностики полезны `TransportError`, `ConnectionClosedError`, `ProxyError`, `RPCError`, `FloodWaitError`, `AuthError`, `CodecError` и `RustExtError`. Сетевые ошибки, ошибки Bot API и ошибки MTProto можно обрабатывать отдельно.
 
+## Если Telegram просит подождать
 
 ```python
 import asyncio
 from goygram.errors import FloodWaitError
 
 try:
-    await app.send_message(chat_id=123, text="Hello")
+    await app.send_message(chat_id=123, text="Привет")
 except FloodWaitError as exc:
     await asyncio.sleep(exc.seconds)
 ```
 
+Пауза сама не повторяет запрос. Если ошибка возникла при действии, которое меняет данные, прежде чем повторять запрос, проверьте, не было ли действие уже выполнено.
 
-## Common checks
+## Что проверить сначала
 
-- Confirm the installed package version and import path after upgrading.
-- Keep only one Bot API poller active; GoyGram clears an existing webhook before it polls.
-- For MTProto, make sure `api_id` and `api_hash` belong to the account/application and that the vault file is writable.
-- If a userbot does not receive commands, verify the process is still running, use an outgoing command with `filters.me` when appropriate, and inspect the complete startup log.
-- Do not share vault files, tokens, login codes, API hashes, or cloud passwords in logs or issues.
+- **Не та версия.** Проверьте, что запускаете приложение из того же окружения Python, куда установили пакет. См. [инструкцию по установке](/ru/docs/Installation).
+- **Бот не получает обновления.** Оставьте один процесс опроса на токен. При переходе на опрос GoyGram удаляет регистрацию вебхука, но оставляет ожидающие обновления. При обычной остановке сервера вебхук по умолчанию сохраняется.
+- **MTProto не подключается.** Проверьте свои `api_id` и `api_hash`, доступ к файлу сессии и настройки прокси. Если пользовательский клиент не видит свои команды, проверьте фильтр `filters.me` и журнал запуска.
+- **Отчёт об ошибке.** Приложите версию, имя метода и текст ошибки. Уберите из журнала токены, коды входа, пароли, API-хеши и данные сессии.
 
-GoyGram uses Python logging. Configure the standard `logging` module in your application if you need different levels or destinations.
+Для уровней и формата логов используйте стандартный модуль Python `logging`.

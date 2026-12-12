@@ -113,6 +113,9 @@ function translateUrls(tree: PageTree.Root, locale: string): PageTree.Root {
 
 export function getSidebarTree(locale: string): PageTree.Root {
   const tree = translateUrls(sidebarTree, locale);
-  if (locale !== 'en') translateNames(tree);
+  if (locale !== 'en') {
+    translateNames(tree);
+    if (typeof tree.name === 'string') tree.name = RU_NAMES[tree.name] ?? tree.name;
+  }
   return tree;
 }

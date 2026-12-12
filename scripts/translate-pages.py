@@ -26,6 +26,7 @@ MANUAL_RU_FILES = {
     "Keyboards-Formatting-and-State.md",
     "Handlers-and-Updates.md",
     "Event-Objects.md",
+    "Errors-Logging-and-Troubleshooting.md",
     "Filters.md",
     "Bot-API-Calls.md",
     "MTProto-Calls.md",
