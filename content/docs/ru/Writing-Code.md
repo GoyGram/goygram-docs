@@ -12,9 +12,11 @@ title: "Как писать код"
 
 ```python
 import asyncio
+import os
+
 from goygram import GoyGram, filters
 
-app = GoyGram(bot_token="ВАШ_ТОКЕН_БОТА")
+app = GoyGram(bot_token=os.environ["TELEGRAM_BOT_TOKEN"])
 
 @app.on_msg(filt=filters.text)
 async def echo(msg):
@@ -62,11 +64,13 @@ async def only_other_people(msg):
 
 ```python
 import asyncio
+import os
+
 from goygram import GoyGram
 
 app = GoyGram(
-    api_id=ВАШ_API_ID,
-    api_hash="ВАШ_API_HASH",
+    api_id=int(os.environ["TELEGRAM_API_ID"]),
+    api_hash=os.environ["TELEGRAM_API_HASH"],
     session_name="main",
 )
 
@@ -82,22 +86,21 @@ asyncio.run(app.run())
 ## Вызов Bot API
 
 ```python
-await app.send_document(chat_id=123456789, document=file_object)
-await app.get_chat(chat_id=123456789)
-await app.set_my_commands(commands=[])
+await app.getChat(chat_id=123456789)
+await app.send_message(chat_id=123456789, text="Привет!")
 ```
 
 Имена с подчёркиваниями преобразуются в имена Bot API. Bot API и MTProto — разные интерфейсы, поэтому их параметры не всегда одинаковы.
 
 ## Полное автодополнение в IDE
 
-GoyGram находит методы Telegram динамически во время работы. После установки один раз создайте локальные типовые заглушки:
+GoyGram находит методы Telegram во время работы, а пакет уже содержит описания типов известных аргументов и ответов. Если нужно вручную обновить их под более новую схему Telegram, выполните:
 
 ```bash
 python -m goygram.stubgen
 ```
 
-Команда читает актуальные схемы MTProto и Bot API, затем записывает `client.pyi` и `telegram.py` рядом с установленным пакетом. После этого VS Code, PyCharm, basedpyright и другие IDE видят прямые динамические вызовы вроде `app.messages_send_message(...)` и `app.send_message(...)`, все варианты с `mt_`, а также точные параметры `mt_req()` и `bot_req()`. Неизвестные аргументы подсвечиваются до запуска. Повторите команду после обновления GoyGram или схем Telegram. Генератор работает на Python 3.13 и новее.
+Для Bot API используйте `app.send_message(...)`. Для прямого MTProto-вызова есть `app.mt_messages_send_message(...)`: потребуются поля TL, включая `random_id`. Если не хотите заполнять их вручную, используйте `app.send_msg(..., via="mtproto")`. Опциональный `dev_validate=True` проверяет параметры известных методов Bot API до отправки запроса.
 
 ## Ошибки
 

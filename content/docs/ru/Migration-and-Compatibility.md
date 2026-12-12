@@ -28,8 +28,9 @@ await app.get_me()
 Вызовы MTProto используют префикс `mt_`, разделитель пространства имён и snake_case дальше:
 
 ```python
-await app.mt_users_get_full_user(id="me")
-await app.mt_messages_get_history(peer="me", limit=10)
+await app.mt_users_get_full_user(id={"_": "inputUserSelf"})
+async for message in app.iter_history("me", limit=10, via="mtproto"):
+    print(message.get("id"))
 ```
 
 Не завязывайтесь на сгенерированные классы-обёртки под каждый метод. Правила конвертации — в [Вызовы Bot API](/docs/Bot-API-Calls) и [Вызовы MTProto](/docs/MTProto-Calls).

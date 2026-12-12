@@ -2,62 +2,48 @@
 title: "Быстрый старт MTProto"
 ---
 
-# Быстрый старт — MTProto userbot
+# Быстрый старт: MTProto-юзербот
+
+[Установите GoyGram](/ru/docs/Installation), зарегистрируйте приложение на [my.telegram.org](https://my.telegram.org) и задайте `TELEGRAM_API_ID` и `TELEGRAM_API_HASH` в окружении.
 
 ```python
 import asyncio
+import os
+
 from goygram import GoyGram, filters
-from goygram.filters import command
 
 app = GoyGram(
-    api_id=ВАШ_API_ID,
-    api_hash="ВАШ_API_HASH",
+    api_id=int(os.environ["TELEGRAM_API_ID"]),
+    api_hash=os.environ["TELEGRAM_API_HASH"],
     session_name="my_first_userbot",
 )
 
-@app.on_msg(filt=command("ping") & filters.me)
-async def ping_handler(msg):
+@app.on_msg(filt=filters.command("ping") & filters.me)
+async def ping(msg):
     await msg.reply("Pong!")
 
-asyncio.run(app.run())
+if __name__ == "__main__":
+    asyncio.run(app.run())
 ```
 
-Отправьте `/ping` из авторизованного аккаунта. `filters.me` оставляет только исходящие сообщения этого аккаунта.
+Сохраните в `userbot.py` и выполните `python userbot.py`. При первом запуске подтвердите вход в своём терминале. Telegram может запросить код входа и пароль двухэтапной проверки. Затем отправьте `/ping` с этого аккаунта, например в «Избранное». Фильтр `filters.me` не даст другим пользователям вызвать ответ.
 
-При первом запуске GoyGram попросит номер телефона и код Telegram. Если включена двухфакторная защита, он попросит и пароль. Сессия сохраняется в `my_first_userbot.vault`.
+Файл `my_first_userbot.vault` понадобится при следующем запуске. Не делитесь им или ключом от него. При первом создании клиента GoyGram может загрузить TL-схему; режим без загрузки схемы описан в [конфигурации](/ru/docs/Configuration-and-Transports).
 
-Остановить приложение можно вызовом `app.stop()`.
+## Бот с токеном и MTProto
 
-## Бот через MTProto (auth.importBotAuthorization)
-
-Бот может работать по сырому MTProto, без HTTP-транспорта Bot API. Передайте `bot_token` вместе с `api_id`/`api_hash`, и GoyGram авторизует бота через `auth.importBotAuthorization`:
+Передайте и токен бота, и API ID с хешем, если хотите использовать оба интерфейса для одного бота. При автоматическом выборе источника обновления бот-сессии идут через MTProto, а Bot API остаётся доступен для исходящих вызовов.
 
 ```python
-import asyncio
-from goygram import GoyGram
-from goygram.filters import command
-
 app = GoyGram(
-    bot_token="123456:ABC_TOKEN",
-    api_id=123456,
-    api_hash="ВАШ_API_HASH",
-    default_transport="mtproto",   # предпочитать MTProto для исходящих
+    bot_token=os.environ["TELEGRAM_BOT_TOKEN"],
+    api_id=int(os.environ["TELEGRAM_API_ID"]),
+    api_hash=os.environ["TELEGRAM_API_HASH"],
+    session_name="my_bot",
+    default_transport="mtproto",
 )
-
-@app.on_msg(filt=command("ping"))
-async def ping_handler(msg):
-    await msg.reply("pong via MTProto")
-
-asyncio.run(app.run())
 ```
 
-Оба транспорта остаются доступны в одном рантайме. Переключайтесь для каждого вызова через `via="api"` (Bot API) или `via="mtproto"` (MTProto):
+У методов-помощников вроде `send_msg` маршрут можно явно выбрать через `via="api"` или `via="mtproto"`. Выбор маршрута не меняет права аккаунта.
 
-```python
-await app.send_msg("123456789", "через Bot API", via="api")
-await app.send_msg("123456789", "через MTProto", via="mtproto")
-```
-
-`default_transport` принимает `"api"`, `"mtproto"` или `"auto"` (Bot API, если есть токен, иначе MTProto).
-
-Смотрите также: [сессии и вход](/ru/docs/Sessions-and-Authentication), [обработчики](/ru/docs/Handlers-and-Updates), [вызовы MTProto](/ru/docs/MTProto-Calls).
+Дальше: [сессии и вход](/ru/docs/Sessions-and-Authentication) и [вызовы MTProto](/ru/docs/MTProto-Calls).

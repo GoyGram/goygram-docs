@@ -50,4 +50,28 @@ data = app.get_state_data(msg.chat_id, msg.from_id)
 app.clear_state(msg.chat_id, msg.from_id)
 ```
 
-`ttl` удаляет запись после указанного времени. Состояние пропадает после перезапуска процесса. Долгое хранение диалогов и маршрутизация шагов остаются задачей вашего приложения.
+`ttl` удаляет запись после указанного времени. Для хранения между перезапусками передайте асинхронное хранилище, например `SQLiteStorage`:
+
+```python
+import asyncio
+import os
+
+from goygram import GoyGram
+from goygram.storage import SQLiteStorage
+
+async def main():
+    async with SQLiteStorage("state.sqlite3") as storage:
+        app = GoyGram(bot_token=os.environ["TELEGRAM_BOT_TOKEN"], fsm_storage=storage)
+
+        @app.on_cmd("start")
+        async def start(msg):
+            await app.fsm.aset(msg.chat_id, msg.from_id, "awaiting_name", ttl=300)
+            await msg.reply("Как к вам обращаться?")
+
+        await app.run()
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+При асинхронном хранилище используйте `aget`, `aget_data`, `aupdate_data` и `aclear`. Если нужно окно, которое помнит текущий экран после перезапуска, в самом пакете есть `goygram.ui` с `Flow`, `Screen` и виджетами. Передайте хранилище явно и зарегистрируйте обработчики через `Flow.bind()`.

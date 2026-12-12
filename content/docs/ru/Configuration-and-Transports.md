@@ -4,58 +4,49 @@ title: "Конфигурация и транспорты"
 
 # Конфигурация и транспорты
 
-Один объект `GoyGram` может включать Bot API, MTProto или оба транспорта. Передайте все три параметра (`bot_token` + `api_id` + `api_hash`), чтобы запустить **гибридного бота**: транспорт Bot API плюс бот, авторизованный по MTProto через `auth.importBotAuthorization`.
+- Для обычного бота передайте `bot_token`.
+- Для MTProto передайте `api_id` и `api_hash`. Чтобы восстанавливать сессию после перезапуска, оставьте прежний `session_name` или передайте объект `Session`.
+- Можно настроить оба транспорта. Если готовой пользовательской сессии нет, токен используется для авторизации бота и по MTProto.
 
-```python
-app = GoyGram(
-    bot_token="BOT_TOKEN",
-    api_id=12345,
-    api_hash="API_HASH",
-    session_name="production",
-    default_transport="mtproto",   # "api", "mtproto" или "auto"
-)
-```
-
-`bot_token` включает Bot API. `api_id` и `api_hash` включают MTProto. Это разные интерфейсы и разные типы авторизации.
-
-Параметр `session=` принимает объект `Session` или зашифрованную строку сессии; `session_name=` — обычная короткая запись для файлового хранилища. `default_transport` задаёт транспорт по умолчанию для исходящих вызовов, когда `via` не указан.
+Начните с рабочего примера: [Bot API](/ru/docs/Quick-Start-Bot-API) или [MTProto](/ru/docs/Quick-Start-MTProto-Userbot).
 
 ## Bot API
 
-```python
-app = GoyGram(
-    bot_token="BOT_TOKEN",
-    bot_timeout=25,
-    bot_base="https://api.telegram.org",
-)
-```
+- `bot_timeout` задаёт тайм-аут long polling. Обычно менять `bot_base` не нужно.
+- `bot_trust_env=True` позволяет HTTP-клиенту учитывать настройки прокси и учётных данных из окружения. Отключайте, только если действительно нужны прямые подключения.
+- `bot_offset_path` переопределяет путь к файлу позиции обновлений в `~/.goygram/offsets/`.
+- `dev_validate=True` включает локальную проверку параметров известных методов Bot API. По умолчанию проверка выключена.
 
-Обычно `bot_base` менять не нужно.
+Задайте `webhook_url` для режима webhook. `webhook_host`, `webhook_port`, `webhook_path` и `webhook_secret_token` настраивают адрес и секрет. `webhook_max_body` ограничивает размер запроса, а `webhook_drop_pending_updates` по умолчанию равен `False`. При остановке регистрация сохраняется, если не указать `webhook_delete_on_close=True`. При переходе на polling webhook снимается без удаления ожидающих обновлений.
 
 ## MTProto
 
-```python
-app = GoyGram(
-    api_id=12345,
-    api_hash="API_HASH",
-    session_name="my-account",
-    proxy="socks5://127.0.0.1:1080",
-)
-```
+Без явных `mt_host` и `mt_port` GoyGram выбирает дата-центр Telegram и при необходимости использует резервный адрес. Параметр `proxy` относится к MTProto. Поля `device_model`, `system_version`, `app_version`, `system_lang_code`, `lang_pack` и `lang_code` настраивают представление клиента.
 
-GoyGram сам выбирает дата-центр Telegram. `mt_host`, `mt_port`, `mt_key` и `mt_iv` нужны только для специальных низкоуровневых подключений.
+При создании клиента загружается TL-схема. Если кэш пуст, может понадобиться сеть. Для режима `offline_schema=True` сначала запуститесь с доступом к GitHub или положите `api.tl`, `mtproto.tl` и `schema.layer` в `~/.goygram/cache/`. Этот флаг запрещает обновление схемы для данного клиента, но не отключает Telegram, поиск дата-центра и обновления схемы другими клиентами в том же процессе.
 
-## Как выбрать транспорт
+Курсоры обновлений сохраняются в `~/.goygram/cursors/`. Если пропуск можно восстановить, GoyGram запрашивает недостающие обновления. Перед переносом сессии прочитайте [про авторизацию и хранилище](/ru/docs/Sessions-and-Authentication).
+
+## Исходящие вызовы и входящие обновления
+
+`default_transport` задаёт маршрут для **помощников**. При `"auto"` они выбирают Bot API, если он настроен, иначе MTProto. Прямые методы от этого параметра не зависят:
 
 ```python
-await app.send_message(chat_id="bot:123456", text="сообщение боту")
-await app.mt_messages_send_message(peer="me", message="сообщение пользователя")
-
-# явный выбор транспорта для конкретного вызова:
-await app.send_msg("123456", "через api", via="api")        # Bot API
-await app.send_msg("123456", "через mtproto", via="mtproto")  # MTProto
+await app.send_message(chat_id=123456, text="Bot API")
+await app.send_msg("me", "MTProto", via="mtproto")
 ```
 
-Префикс `bot:` явно выбирает Bot API. Префикс `mt:` явно выбирает MTProto. `via="api"` — псевдоним Bot API, `via="mtproto"` — псевдоним MTProto (короткие `via="bot"` / `via="mt"` тоже работают). Без префикса и `via` используется `default_transport`, затем Bot API, если он есть, иначе MTProto.
+Помощники принимают `via="api"`, `via="mtproto"` и префиксы `bot:` / `mt:` в ID чата. Явный `via=` имеет приоритет. Для группы вызовов удобно временно выбрать маршрут:
 
-`await app.run()` запускает обработчики и включённые транспорты. `app.stop()` запускает аккуратное завершение.
+```python
+async with app.using("mtproto"):
+    await app.send_msg("me", "Внутри блока помощники выберут MTProto")
+```
+
+`app.use_api()`, `app.use_mt()` и `app.switch(...)` меняют маршрут напрямую и не являются контекстными менеджерами. `app.via(chat_id)` возвращает `"bot"` или `"mt"`.
+
+При `intake="auto"` используется настроенный источник обновлений. У гибридного бота с бот-сессией обновления идут через MTProto; для пользовательской сессии с отдельным токеном бота доступны оба источника. `intake="dual"` включает оба источника и подавляет распознанные дубли, но порядок между ними не гарантируется. Если нужны только обновления Bot API, не настраивайте MTProto.
+
+## Обработка обновлений
+
+При `dispatch_workers=1` обработчики работают последовательно. Если нужна параллельная обработка, подберите число работников и ограничьте очередь через `dispatch_max_pending`. Блокирующие операции выносите из цикла событий.

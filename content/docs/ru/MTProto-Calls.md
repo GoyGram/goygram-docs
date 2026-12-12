@@ -4,66 +4,58 @@ title: "Вызовы MTProto"
 
 # Вызовы MTProto
 
-Используйте динамический MTProto API вместо ожидания сгенерированной обёртки. Актуальная схема Telegram даёт имена методов, аргументов, конструкторы и форму результата.
+Для частых операций проще пользоваться готовыми помощниками. Этот пример рассчитан на пользовательский аккаунт:
 
 ```python
-dialogs = await app.mt_messages_get_dialogs(
-    offset_date=0,
+await app.send_msg("me", "Привет из Избранного", via="mtproto")
+
+async for message in app.iter_history("me", limit=10, via="mtproto"):
+    print(message.get("id"))
+```
+
+Для прямого вызова из схемы Telegram используйте префикс `mt_` и реальные аргументы метода:
+
+```python
+reply = await app.mt_messages_get_history(
+    peer={"_": "inputPeerSelf"},
     offset_id=0,
-    offset_peer={"_": "inputPeerEmpty"},
-    limit=5,
+    offset_date=0,
+    add_offset=0,
+    limit=10,
+    max_id=0,
+    min_id=0,
     hash=0,
 )
 ```
 
-Это вызовет `messages.getDialogs`. Явная форма удобна, когда имя метода содержит пространство имён или нужна точная TL-запись:
+Вариант `mt_messages_getHistory` вызывает тот же метод. Низкоуровневый `mt_req("namespace.method", **fields)` нужен, когда вы вычисляете полное имя метода во время работы; обычным вызовам он не требуется. Прямые методы `mt_...` всегда используют MTProto и не принимают `via=`.
+
+## Конструкторы и результаты
+
+TL-объект обычно представляет собой словарь с именем конструктора в `_`, например `{"_": "inputPeerSelf"}`. Для некоторых методов `messages.*` GoyGram также может сам разрешить username или ID в параметре `peer`. Не подставляйте выдуманные access hash: используйте собеседника, известного текущему аккаунту.
+
+Ответ MTProto может быть обёрнут в `ok` и `result`. Внутри находятся обычные словари и списки; используйте `_`, чтобы различать варианты ответа. Новые слои Telegram могут добавлять поля.
+
+## Файлы и восстановление
+
+Для обычных загрузок смотрите [файлы и медиа](/ru/docs/Files-and-Media). Низкоуровневый `app.core.mt.send_container(calls)` уместен, если вашей интеграции действительно нужно управлять пакетом вызовов.
+
+GoyGram хранит курсоры обновлений и при обнаружении пропуска запрашивает разницу. Читателем соединения управляет `app.run()`: не запускайте второй цикл чтения. Параметр `retry=` ограничивает число повторов для поддерживаемых ошибок, включая flood wait.
+
+## Сессия экспорта Takeout
+
+Передайте `takeout_id`, чтобы выполнить запрос внутри открытой сессии Takeout. Это настройка GoyGram, а не поле сгенерированной сигнатуры Telegram. Закрывайте сессию и при ошибке:
 
 ```python
-result = await app.mt_req("messages.getDialogs", limit=5, hash=0)
+takeout = await app.start_takeout(files=True)
+takeout_id = takeout["result"]["id"]
+try:
+    privacy = await app.mt_account_get_privacy(
+        takeout_id=takeout_id,
+        key={"_": "inputPrivacyKeyStatusTimestamp"},
+    )
+finally:
+    await app.finish_takeout(takeout_id, success=False)
 ```
 
-`mt_req()` убирает значения `None`, конвертирует объекты через `to_dict()`, подставляет настроенные API-метаданные, резолвит обычных peer'ов `messages.*`, где возможно, и возвращает результат, декодированный по схеме. Динамические вызовы принимают ключевые аргументы; используйте точные имена из текущей TL-схемы.
-
-## Конструкторы и peer'ы
-
-TL-конструкторы передаются словарями с полем `_`, либо уже сериализованным конструктором, если низкоуровневый метод требует именно его:
-
-```python
-peer = await app.core.mt.resolve_peer("some_username")
-result = await app.mt_req("messages.getHistory", peer=peer, limit=50)
-```
-
-Не выдумывайте access hash. Для положительного ID пользователя или канала сначала резолвните сущность или передайте исходный peer-конструктор из декодированного ответа.
-
-## Файлы и контейнеры
-
-Лёгкий транспорт предоставляет:
-
-- `await app.core.mt.upload_file(source, file_name=None, part_size=524288)`;
-- `await app.core.mt.download_file(location, destination, offset=0, limit=524288)`;
-- `await app.core.mt.send_container(calls)` для осознанного низкоуровневого батчинга.
-
-Загрузки и скачивания используют ограниченные чанки и атомарную замену целевого файла. Сырые TL-вызовы остаются доступны для медиа, rich-сообщений, историй, реакций, business-обновлений и конструкторов, для которых ещё нет удобного помощника.
-
-## Повторы и восстановление
-
-Повторы `FloodWaitError` ограничены ключевым словом `retry=`. Курсоры обновлений MTProto (`pts`, `qts`, `date`, `seq`) персистятся, а после разрыва используется `updates.getDifference` — с 0.7.79 полным циклом по слайсам с обработкой `differenceTooLong`, плюс восстановление per-channel через `getChannelDifference` на `updateChannelTooLong`. Не создавайте второй цикл приёма: `app.run()` владеет reader'ом и диспетчером.
-
-`FILE_REFERENCE_EXPIRED` при скачивании запускает автоматическое обновление ссылки и однократный повтор того же запроса.
-
-## Takeout (выгрузка данных)
-
-Любой MTProto-вызов принимает `takeout_id=` и оборачивается в `invokeWithTakeout` за вас:
-
-```python
-t = await app.start_takeout(files=True)
-tid = t["result"]["id"]
-rules = await app.mt_req("account.getPrivacy", takeout_id=tid, key={"_": "inputPrivacyKeyStatusTimestamp"})
-await app.finish_takeout(tid, success=False)
-```
-
-`start_takeout` / `finish_takeout` — единственные методы, которые не оборачивают сами себя; всё остальное с `takeout_id` едет внутри takeout-контекста.
-
-## Разбор результатов
-
-Результаты — обычные словари/списки с ключом конструктора `_`, скалярными полями, вложенными конструкторами, векторами и сырыми значениями там, где схема не смогла декодировать узел. Проверяйте конструктор перед использованием результата и сохраняйте неизвестные поля для прямой совместимости.
+Здесь `success=False` закрывает пробную сессию без отметки об успешном экспорте.

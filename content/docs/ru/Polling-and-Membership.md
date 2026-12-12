@@ -20,12 +20,21 @@ async def poll_answer(poll):
 
 Для отбора событий опросов используйте `filters.poll_filter(...)`, `poll_open`, `poll_closed`, `poll_question(...)`, `poll_contains(...)`, `poll_regex(...)`, `poll_type(...)`, `poll_chat(...)`, `poll_option(...)`, `poll_any`, `poll_answer`.
 
+## Голосование через MTProto
+
+```python
+await app.vote_poll(chat_id, poll_message_id, [0])
+await app.vote_poll(chat_id, poll_message_id, [])
+```
+
+Индексы начинаются с нуля. GoyGram запросит опрос и возьмёт настоящий байтовый идентификатор ответа. Если байты уже есть, передайте, например, `[answer["option"]]`: запрашивать опрос заново не понадобится. Пустой список отзывает голос, если Telegram это разрешает. В публичном Bot API нет метода для голосования.
+
 ## Обновления участников чата
 
 `on_member` получает `MemberObj` (алиас динамического `goygram.types.Obj`) с полями `src`, `raw`, `app`, `chat_id`, `from_id`, `user_id`, `old`, `new`, `kind`. Полное обновление `chat_member` Bot API или участника MTProto остаётся в `raw`:
 
 ```python
-@app.on_member(filters.member_joined)
+@app.on_member(filt=filters.member_joined)
 async def joined(member):
     print(member.chat_id, member.user_id, member.from_id)
     print(member.old, member.new)

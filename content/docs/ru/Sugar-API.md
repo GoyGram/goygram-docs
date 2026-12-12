@@ -69,12 +69,12 @@ async def h(e):
 
 ```python
 await app.send_photo(chat, "photo.jpg", "подпись")
-await app.send_doc(chat, b"report.pdf", via="bot")
+await app.send_doc(chat, "FILE_ID", via="api")
 await app.send_voice(chat, "note.ogg")
 await app.send_sticker(chat, "CAACAgIAAx0...")
 ```
 
-`send_photo`, `send_doc`/`send_document`, `send_audio`, `send_video`, `send_voice`, `send_sticker`, `send_animation` — всё идёт через `send_media()`, который выбирает активный транспорт (`via=` переопределяет на каждый вызов), угадывает MIME по расширению и загружает через `mt.upload_file`, когда активен MTProto.
+`send_photo`, `send_doc`, `send_audio`, `send_video`, `send_voice`, `send_sticker`, `send_animation` — всё идёт через `send_media()`, который выбирает активный транспорт (`via=` переопределяет на каждый вызов), угадывает MIME по расширению и загружает через `mt.upload_file`, когда активен MTProto.
 
 Другие помощники клиента из 0.7.74: `edit_msg`, `delete_msg` (одно сообщение или список), `get_chat`/`get_user` (с кэшем, `refresh=` обходит его), `copy_msg` (настоящий `copyMessage` в Bot API), `forward_msg`, `send_action`, `mark_read`, `send_reaction`, `pin_msg`, `ask`, `iter_dialogs`.
 
@@ -147,6 +147,9 @@ await app.restrict_member(chat, user, {"send_messages": True}, until=ts)
 await app.set_slow_mode(chat, 30)
 ```
 
+В обычной группе MTProto `ban_member` и `kick_member` удаляют участника, но не создают постоянный запрет на вход. Временные баны и индивидуальные ограничения требуют супергруппы или канала; отдельного разбана для обычной группы нет.
+
+
 Ссылки-приглашения (в MTProto это `messages.getExportedChatInvites` / `messages.editExportedChatInvite`):
 
 ```python
@@ -204,11 +207,11 @@ await app.delete_scheduled(chat, [msg_id])
 ```python
 t = await app.start_takeout(files=True)
 tid = t["result"]["id"]
-res = await app.mt_req("account.getPrivacy", takeout_id=tid, key={"_": "inputPrivacyKeyStatusTimestamp"})
+res = await app.mt_account_get_privacy(takeout_id=tid, key={"_": "inputPrivacyKeyStatusTimestamp"})
 await app.finish_takeout(tid, success=False)
 ```
 
-Init и finish не оборачивают сами себя; любой другой вызов с `takeout_id` едет внутри takeout-контекста.
+`finish_takeout` закрывает сессию. Параметр `takeout_id` — настройка GoyGram, а не поле сгенерированной сигнатуры Telegram.
 
 ## Покрытие обновлений
 
