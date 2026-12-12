@@ -22,12 +22,16 @@ It can run a bot or connect to Telegram as a user account. Pick the one you need
 ## Next steps
 
 - [Write handlers](/docs/Writing-Code)
+- [Method names and types](/docs/Method-Names-and-Typing)
+- [Middleware and dispatch](/docs/Middleware-and-Dispatch)
 - [Choose which messages to handle](/docs/Filters)
 - [Add buttons and state](/docs/Keyboards-Formatting-and-State)
 - [Send files and photos](/docs/Files-and-Media)
+- [Persist state and build flows](/docs/Storage-and-Interactive-Flows)
 
 ## When you need the details
 
+- [Project modules and public API](/docs/Project-Modules-and-Public-API)
 - [Client reference](/docs/GoyGram-Client-Reference)
 - [Sugar API: formatting, media sends, new filters](/docs/Sugar-API)
 - [Rich messages: in-message buttons, blocks, html entities](/docs/Rich-API)
