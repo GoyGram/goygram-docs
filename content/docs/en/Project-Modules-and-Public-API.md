@@ -48,3 +48,7 @@ The following names describe the main-branch source layout. They are not extra p
 | `goygram.security` and `_security/vault.py` | Session helpers and encrypted vault persistence. |
 | `_security/login_cli.py`, `login_rpc.py`, `login_qr.py` and `login_mt.py` | Terminal interaction and prompt helpers, authentication RPCs, QR sign-in and MTProto login coordination. |
 | `goygram.filters` | Public predicates and attribute-path filters; parser and composition internals. |
+
+## New in 2.0
+
+The public client exposes [secret chats](/docs/Secret-Chats) and [voice/video/media sessions](/docs/Voice-Video-and-Live-Streams). `goygram.secret` and `goygram.calls` implement their managers; `goygram.ext` exposes native internals, not the normal application entry point.

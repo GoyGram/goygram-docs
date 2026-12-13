@@ -44,3 +44,7 @@ Bot API использует HTTPS, polling и webhooks. MTProto ведёт ав
 | `goygram.security` и `_security/vault.py` | Помощники для сессий и зашифрованное хранение. |
 | `_security/login_cli.py`, `login_rpc.py`, `login_qr.py`, `login_mt.py` | Терминальные подсказки, запросы входа, QR и координация авторизации MTProto. |
 | `goygram.filters` | Публичный путь импорта фильтров; разбор выражений и предикаты остаются деталями реализации. |
+
+## Что нового в 2.0
+
+Публичный клиент предоставляет [секретные чаты](/ru/docs/Secret-Chats) и [медиасессии](/ru/docs/Voice-Video-and-Live-Streams). Модули `goygram.secret` и `goygram.calls` реализуют их менеджеры; `goygram.ext` — низкоуровневое расширение, не основной API приложения.

@@ -13,7 +13,7 @@ It can run a bot or connect to Telegram as a user account. Pick the one you need
 - **Bot API** — use this for a normal Telegram bot created with BotFather.
 - **MTProto** — use this when your program must work as your Telegram account.
 
-**Current stable release: 1.0.0.** [Install it](/docs/Installation) or read the [upgrade guide](/docs/Migration-and-Compatibility) if you are coming from the beta.
+**Current stable release: 2.0.0.** [Install it](/docs/Installation) or read the [upgrade guide](/docs/Migration-and-Compatibility) if you are coming from an earlier release.
 
 ## Start here
 
@@ -44,3 +44,9 @@ It can run a bot or connect to Telegram as a user account. Pick the one you need
 - [FAQ](/docs/FAQ)
 
 The [GitHub repository](https://github.com/GoyGram/GoyGram) contains the source code and issue tracker. Keep bot tokens, API credentials, session files, and vault files private.
+
+## New in 2.0
+
+- [Native MTProto networking](/docs/Native-Networking)
+- [Secret chats](/docs/Secret-Chats)
+- [Voice, video and live streams](/docs/Voice-Video-and-Live-Streams)

@@ -47,3 +47,9 @@ app = GoyGram(
 У методов-помощников вроде `send_msg` маршрут можно явно выбрать через `via="api"` или `via="mtproto"`. Выбор маршрута не меняет права аккаунта.
 
 Дальше: [сессии и вход](/ru/docs/Sessions-and-Authentication) и [вызовы MTProto](/ru/docs/MTProto-Calls).
+
+## Что нового в 2.0
+
+- [Сетевой движок MTProto](/ru/docs/Native-Networking)
+- [Секретные чаты](/ru/docs/Secret-Chats)
+- [Голосовые звонки, видео и трансляции](/ru/docs/Voice-Video-and-Live-Streams)

@@ -52,3 +52,7 @@ For **update intake**, `intake="auto"` uses the only configured transport when t
 ## Dispatcher
 
 `dispatch_workers=1` keeps handler processing serial by default. For a service that needs concurrent processing, choose the worker count deliberately and set `dispatch_max_pending` to bound queued work. Keep blocking operations off the event loop.
+
+## New in 2.0
+
+Proxy support, URI formats, route selection and file transfer tuning: [Native MTProto networking](/docs/Native-Networking).

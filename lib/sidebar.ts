@@ -1,6 +1,9 @@
 import type * as PageTree from 'fumadocs-core/page-tree';
 
 const RU_NAMES: Record<string, string> = {
+  'Native MTProto networking': 'Сетевой движок MTProto',
+  'Secret chats': 'Секретные чаты',
+  'Voice, video and live streams': 'Голосовые звонки, видео и трансляции',
   'Project modules and public API': 'Модули и публичный API',
   'Storage and interactive flows': 'Хранилище и интерактивные экраны',
   'Middleware and dispatch': 'Middleware и диспетчеризация',
@@ -88,6 +91,9 @@ const sidebarTree: PageTree.Root = {
         page('Client reference', 'GoyGram-Client-Reference'),
         page('Bot API calls', 'Bot-API-Calls'),
         page('MTProto calls', 'MTProto-Calls'),
+        page('Native MTProto networking', 'Native-Networking'),
+        page('Secret chats', 'Secret-Chats'),
+        page('Voice, video and live streams', 'Voice-Video-and-Live-Streams'),
         page('Bytes and TL data', 'Bytes-and-TL'),
         page('MTProto message format', 'MTProto-Message-Format'),
         page('Sessions and authentication', 'Sessions-and-Authentication'),

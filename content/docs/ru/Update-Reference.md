@@ -198,3 +198,7 @@ async def event(update):
 | `updatesCombined` | `0x725b04c3` |
 | `updates` | `0x74ae4240` |
 | `updateShortSentMessage` | `0x9015e101` |
+
+## Что нового в 2.0
+
+У секретных чатов и звонков свои обработчики. См. [секретные чаты](/ru/docs/Secret-Chats) и [звонки и трансляции](/ru/docs/Voice-Video-and-Live-Streams).

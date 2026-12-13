@@ -39,3 +39,9 @@ For complete transport, webhook, proxy and worker settings, see [Configuration a
 ## Direct methods
 
 GoyGram resolves method names dynamically and ships typing stubs. Use [Bot API calls](/docs/Bot-API-Calls) and [MTProto calls](/docs/MTProto-Calls) for names, required arguments and return shapes. Use `app.help()` to inspect the convenience API.
+
+## New in 2.0
+
+- [Native MTProto networking](/docs/Native-Networking)
+- [Secret chats](/docs/Secret-Chats)
+- [Voice, video and live streams](/docs/Voice-Video-and-Live-Streams)

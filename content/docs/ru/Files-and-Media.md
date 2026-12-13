@@ -44,3 +44,7 @@ await app.copy_msg(msg.chat_id, msg.id, to=destination_chat, via="api")
 ```
 
 Об альбомах и других типах медиа читайте в [справочнике помощников](/ru/docs/Sugar-API), о прямых TL-конструкторах — в [вызовах MTProto](/ru/docs/MTProto-Calls).
+
+## Что нового в 2.0
+
+Для параллельной передачи см. [сетевой движок](/ru/docs/Native-Networking). Для шифрованных файлов используйте [отдельный API секретных чатов](/ru/docs/Secret-Chats).

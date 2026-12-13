@@ -198,3 +198,7 @@ async def event(update):
 | `updatesCombined` | `0x725b04c3` |
 | `updates` | `0x74ae4240` |
 | `updateShortSentMessage` | `0x9015e101` |
+
+## New in 2.0
+
+Secret-chat and call updates have dedicated handlers documented in [Secret chats](/docs/Secret-Chats) and [Voice, video and live streams](/docs/Voice-Video-and-Live-Streams).

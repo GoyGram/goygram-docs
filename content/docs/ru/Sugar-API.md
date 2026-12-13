@@ -46,3 +46,16 @@ other_plain, other_entities = md_to_entities("[API](https://example.org/a(b))")
 | `rand_id()` | Случайный идентификатор. |
 
 Для файлов смотрите [медиа](/ru/docs/Files-and-Media). [Rich-сообщения](/ru/docs/Rich-API) — отдельный формат Telegram.
+
+## Что нового в 2.0
+
+В 2.0 HTML преобразуется в сущности нативным парсером. У `chunk_text(text, size)` два аргумента; для разбиения HTML с сохранением разметки используйте `split_html_text`.
+
+```python
+from goygram.sugar import html_to_entities
+
+text, entities = html_to_entities("👋 <b>OK</b>")
+assert text == "👋 OK"
+assert entities[0]["offset"] == 3
+assert entities[0]["length"] == 2
+```

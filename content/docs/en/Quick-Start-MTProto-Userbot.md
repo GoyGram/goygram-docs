@@ -47,3 +47,9 @@ app = GoyGram(
 For helpers such as `send_msg`, you can override the route with `via="api"` or `via="mtproto"`. Setting a route does not change the account's permissions or circumvent the limitations on bot accounts.
 
 Next: [Sessions and authentication](/docs/Sessions-and-Authentication) or [MTProto method calls](/docs/MTProto-Calls).
+
+## New in 2.0
+
+- [Native MTProto networking](/docs/Native-Networking)
+- [Secret chats](/docs/Secret-Chats)
+- [Voice, video and live streams](/docs/Voice-Video-and-Live-Streams)

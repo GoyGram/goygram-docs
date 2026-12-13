@@ -38,3 +38,9 @@ title: "Справочник клиента"
 ## Прямые методы
 
 GoyGram разрешает имена методов во время работы и поставляет подсказки типов для известных запросов. См. [вызовы Bot API](/ru/docs/Bot-API-Calls) и [вызовы MTProto](/ru/docs/MTProto-Calls). Встроенные помощники можно посмотреть через `app.help()`.
+
+## Что нового в 2.0
+
+- [Сетевой движок MTProto](/ru/docs/Native-Networking)
+- [Секретные чаты](/ru/docs/Secret-Chats)
+- [Голосовые звонки, видео и трансляции](/ru/docs/Voice-Video-and-Live-Streams)

@@ -13,7 +13,7 @@ GoyGram — асинхронный фреймворк на Python для Telegra
 - **Bot API** — для обычного бота, созданного через BotFather;
 - **MTProto** — когда программа должна работать от имени вашего аккаунта Telegram.
 
-**Текущая стабильная версия: 1.0.0.** [Установите её](/ru/docs/Installation) или прочитайте [руководство по обновлению](/ru/docs/Migration-and-Compatibility), если переходите с беты.
+**Текущая стабильная версия: 2.0.0.** [Установите её](/ru/docs/Installation) или прочитайте [руководство по обновлению](/ru/docs/Migration-and-Compatibility), если переходите с более ранней версии.
 
 ## С чего начать
 
@@ -42,3 +42,9 @@ GoyGram — асинхронный фреймворк на Python для Telegra
 - [Частые вопросы](/ru/docs/FAQ)
 
 В [репозитории на GitHub](https://github.com/GoyGram/GoyGram) находятся исходный код и обсуждения. Токены, API-ключи, файлы сессий и vault-файлы должны оставаться приватными.
+
+## Что нового в 2.0
+
+- [Сетевой движок MTProto](/ru/docs/Native-Networking)
+- [Секретные чаты](/ru/docs/Secret-Chats)
+- [Голосовые звонки, видео и трансляции](/ru/docs/Voice-Video-and-Live-Streams)
